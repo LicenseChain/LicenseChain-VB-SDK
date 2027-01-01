@@ -9,6 +9,8 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+## [1.0.4] - 2027-01-01
+
 - Added `ActivateDeviceAsync` and `DeactivateDeviceAsync` helpers for `POST /v1/licenses/activate` and `POST /v1/licenses/deactivate`.
 - Kept a single MIT package license expression so the SDK packs.
 
