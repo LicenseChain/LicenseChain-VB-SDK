@@ -56,6 +56,9 @@ specs/
 !tests/HwuidHashSpec/
 !tests/HwuidHashSpec/HwuidHashSpec.vbproj
 !tests/HwuidHashSpec/Program.vb
+!tests/ActivationHelpers/
+!tests/ActivationHelpers/ActivationHelpers.vbproj
+!tests/ActivationHelpers/Program.vb
 
 # Coverage
 coverage/

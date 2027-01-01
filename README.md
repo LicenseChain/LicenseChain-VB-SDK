@@ -176,6 +176,22 @@ End Function)
 Await client.StartWebhookListenerAsync()
 ```
 
+### Device Activation
+
+Products set to explicit activation require the device to activate before verification succeeds. Store the returned `activationToken`; deactivation needs it. `ActivateLicenseAsync(licenseId)` still updates license status and is separate from device activation.
+
+```vb
+' Activate this device (hardware ID defaults to this machine when omitted)
+Dim activation = Await client.ActivateDeviceAsync("LICENSE-KEY-HERE", Nothing, "Office laptop")
+Console.WriteLine($"Activation token: {activation("activationToken")}")
+
+' Verify as usual once the device is activated
+Dim verified = Await client.VerifyLicenseWithDetailsAsync("LICENSE-KEY-HERE")
+
+' Release the device, for example before moving to a new machine
+Await client.DeactivateDeviceAsync("LICENSE-KEY-HERE", activation("activationToken").ToString())
+```
+
 ## 📚 API Endpoints
 
 All endpoints target the LicenseChain HTTP API at `https://api.licensechain.app/v1`. The client accepts either the canonical `/v1` base or the root host and normalizes requests to the same API version.
@@ -192,6 +208,8 @@ All endpoints target the LicenseChain HTTP API at `https://api.licensechain.app/
 | POST | /v1/apps | Create application |
 | GET | /v1/licenses | List licenses |
 | POST | /v1/licenses/verify | Verify license |
+| POST | /v1/licenses/activate | Bind this device |
+| POST | /v1/licenses/deactivate | Release this device |
 | GET | /v1/webhooks | List webhooks |
 | POST | /v1/webhooks | Create webhook |
 | GET | /v1/analytics | Get analytics |
