@@ -252,6 +252,40 @@ Namespace LicenseChain.VB
         End Function
 
         ''' <summary>
+        ''' Bind this device with POST /licenses/activate. This does not change license status;
+        ''' ActivateLicenseAsync(licenseId) remains the status update.
+        ''' </summary>
+        Public Async Function ActivateDeviceAsync(licenseKey As String, Optional hwuid As String = Nothing, Optional label As String = Nothing) As Task(Of JObject)
+            If String.IsNullOrWhiteSpace(licenseKey) Then
+                Throw New ArgumentException("license_key cannot be empty", NameOf(licenseKey))
+            End If
+            Dim payload As New Dictionary(Of String, String) From {
+                {"key", licenseKey},
+                {"hwuid", If(String.IsNullOrWhiteSpace(hwuid), GenerateDefaultHwuid(), hwuid.Trim())}
+            }
+            If Not String.IsNullOrWhiteSpace(label) Then payload("label") = label.Trim()
+            Return Await PostAsync("/licenses/activate", payload)
+        End Function
+
+        ''' <summary>
+        ''' Release a device activated by ActivateDeviceAsync(), using its activationToken.
+        ''' </summary>
+        Public Async Function DeactivateDeviceAsync(licenseKey As String, activationToken As String, Optional hwuid As String = Nothing) As Task(Of JObject)
+            If String.IsNullOrWhiteSpace(licenseKey) Then
+                Throw New ArgumentException("license_key cannot be empty", NameOf(licenseKey))
+            End If
+            If String.IsNullOrWhiteSpace(activationToken) Then
+                Throw New ArgumentException("activation_token cannot be empty", NameOf(activationToken))
+            End If
+            Dim payload As New Dictionary(Of String, String) From {
+                {"key", licenseKey},
+                {"activationToken", activationToken}
+            }
+            If Not String.IsNullOrWhiteSpace(hwuid) Then payload("hwuid") = hwuid.Trim()
+            Return Await PostAsync("/licenses/deactivate", payload)
+        End Function
+
+        ''' <summary>
         ''' Revoke a license
         ''' </summary>
         Public Async Function RevokeLicenseAsync(licenseId As String, Optional reason As String = Nothing) As Task(Of JObject)

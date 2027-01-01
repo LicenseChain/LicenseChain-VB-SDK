@@ -21,6 +21,9 @@ jobs:
         dotnet-version: ${{ matrix.dotnet-version }}
     - run: dotnet restore
     - run: dotnet build --no-restore
+    - name: Run activation helper check
+      if: matrix.dotnet-version == '10.0'
+      run: dotnet run --project tests/ActivationHelpers/ActivationHelpers.vbproj
 
   publish:
     needs: test
